@@ -17,10 +17,12 @@ namespace SGP.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<IEnumerable<Estado>> GetAllAsync()
+        public async Task<IEnumerable<Estado>> GetAllAsync(string siglaPais)
         {
             return await _context.Estados
                 .AsNoTracking()
+                .Include(e => e.Pais)
+                .Where(e => e.Pais.Sigla == siglaPais)
                 .OrderBy(e => e.Nome)
                 .ThenBy(e => e.Ibge)
                 .ToListAsync();

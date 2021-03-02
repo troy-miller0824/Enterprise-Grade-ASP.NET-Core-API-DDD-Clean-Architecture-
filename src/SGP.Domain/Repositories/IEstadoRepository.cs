@@ -7,6 +7,6 @@ namespace SGP.Domain.Repositories
 {
     public interface IEstadoRepository : IRepository
     {
-        Task<IEnumerable<Estado>> GetAllAsync();
+        Task<IEnumerable<Estado>> GetAllAsync(string siglaPais);
     }
 }
