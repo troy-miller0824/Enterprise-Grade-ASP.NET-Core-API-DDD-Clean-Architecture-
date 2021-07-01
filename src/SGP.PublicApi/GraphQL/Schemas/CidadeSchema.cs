@@ -7,8 +7,7 @@ namespace SGP.PublicApi.GraphQL.Schemas
 {
     public class CidadeSchema : Schema
     {
-        public CidadeSchema(IServiceProvider serviceProvider)
-            : base(serviceProvider)
+        public CidadeSchema(IServiceProvider serviceProvider) : base(serviceProvider)
         {
             Query = serviceProvider.GetRequiredService<CidadeQuery>();
         }
